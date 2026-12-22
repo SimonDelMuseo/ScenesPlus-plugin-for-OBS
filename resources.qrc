@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RCC>
+    <qresource prefix="/">
+        <file alias="list_dark.svg">icons/list_dark.svg</file>
+        <file alias="list_light.svg">icons/list_light.svg</file>
+        <file alias="mutiview_dark.svg">icons/mutiview_dark.svg</file>
+        <file alias="mutiview_light.svg">icons/mutiview_light.svg</file>
+        <file alias="column_dark.svg">icons/column_dark.svg</file>
+        <file alias="column_light.svg">icons/column_light.svg</file>
+        <file alias="DarkExpand.svg">icons/DarkExpand.svg</file>
+        <file alias="DarkCollapse.svg">icons/DarkCollapse.svg</file>
+        <file alias="LightExpand.svg">icons/LightExpand.svg</file>
+        <file alias="LightCollapse.svg">icons/LightCollapse.svg</file>
+    </qresource>
+</RCC>
