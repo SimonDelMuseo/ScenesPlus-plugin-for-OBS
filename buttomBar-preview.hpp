@@ -28,6 +28,8 @@ public:
             return index >= 0 && index < 4 ? m_fillTop[index] : nullptr;
         return index >= 0 && index < 3 ? m_fillBottom[index] : nullptr;
     }
+signals:
+    void tabToggleRequested(int tabIndex);
 
 private:
     void applyAndGoToProgram();

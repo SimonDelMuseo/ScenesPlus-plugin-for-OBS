@@ -217,6 +217,8 @@ ScenesDock::ScenesDock(QWidget *parent)
             &ScenesDock::onSceneDuplicated);
     connect(m_multiviewPanel, &MultiviewPanel::sceneRenamed, this,
             &ScenesDock::onSceneRenamed);
+    connect(m_multiviewPanel, &MultiviewPanel::tabToggleRequested, this,
+            &ScenesDock::addSceneToTab);
 
     connect(m_listPanel->menu(), &SceneMenu::viewModeRequested, this,
             [this](int mode) { setViewMode(DockNav::ViewMode(mode)); });

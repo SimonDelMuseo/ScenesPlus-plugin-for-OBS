@@ -6,22 +6,27 @@
 #include <QAction>
 #include <QCheckBox>
 #include <QCursor>
+#include <QDesktopServices>
 #include <QGuiApplication>
 #include <QHBoxLayout>
 #include <QInputDialog>
 #include <QKeySequence>
+#include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMainWindow>
 #include <QPushButton>
 #include <QScreen>
 #include <QSpinBox>
+#include <QUrl>
 #include <QWidget>
 #include <QWidgetAction>
 
 #include "scene-menu.hpp"
 
 static obs_weak_source_t *g_filtersClipboard = nullptr;
+
+static const char kPluginVersion[] = "1.0.0";
 
 SceneMenu::SceneMenu(QWidget *parent)
     : QMenu(parent)
@@ -309,6 +314,31 @@ void SceneMenu::execFor(QListWidget *list, const QPoint &pos)
             emit viewModeRequested(m.mode);
         });
     }
+    addSeparator();
+
+    auto *sigLabel = new QLabel;
+    sigLabel->setTextFormat(Qt::RichText);
+    sigLabel->setTextInteractionFlags(Qt::LinksAccessibleByMouse);
+    sigLabel->setText(QStringLiteral(
+        "<a href=\"https://github.com/SimonDelMuseo/"
+        "ScenesPlus-plugin-for-OBS/releases\">Scenes+</a>(%1) by "
+        "<a href=\"https://simondelmuseo.github.io/estudio33/\">"
+        "SimónDelMuseo</a>")
+                          .arg(QString::fromUtf8(kPluginVersion)));
+    connect(sigLabel, &QLabel::linkActivated, this,
+            [this](const QString &url) {
+                QDesktopServices::openUrl(QUrl(url));
+                close();
+            });
+    auto *sigRow = new QWidget;
+    auto *sigHbox = new QHBoxLayout(sigRow);
+    sigHbox->setContentsMargins(8, 1, 8, 1);
+    sigHbox->setSpacing(0);
+    sigHbox->addWidget(sigLabel);
+    sigHbox->addStretch(1);
+    auto *sigAction = new QWidgetAction(this);
+    sigAction->setDefaultWidget(sigRow);
+    addAction(sigAction);
     exec(QCursor::pos());
 }
 

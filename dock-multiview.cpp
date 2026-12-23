@@ -244,14 +244,10 @@ void MultiviewPanel::setColumnsMode(bool enabled)
 void MultiviewPanel::populate(const QStringList &names)
 {
     if (m_list->count() == names.size() && !names.isEmpty()) {
-        QStringList oldNames, sortedOld, sortedNew;
+        QStringList oldNames;
         for (int i = 0; i < m_list->count(); ++i)
             oldNames << m_list->item(i)->text();
-        sortedOld = oldNames;
-        sortedNew = names;
-        sortedOld.sort();
-        sortedNew.sort();
-        if (sortedOld == sortedNew) {
+        if (oldNames == names) {
             m_syncing = true;
             for (int i = 0; i < names.size(); ++i) {
                 QListWidgetItem *it = m_list->item(i);
@@ -260,6 +256,7 @@ void MultiviewPanel::populate(const QStringList &names)
                 if (auto *card = qobject_cast<SceneCard *>(
                         m_list->itemWidget(it)))
                     card->setName(names[i]);
+                attachCard(it);
             }
             m_syncing = false;
             return;
@@ -398,6 +395,13 @@ void MultiviewPanel::attachCard(QListWidgetItem *item)
         if (m_renaming)
             QTimer::singleShot(0, this, [this] { m_renaming = false; });
     });
+
+    connect(card, &SceneCard::tabToggleRequested, this,
+            [this, item](int tabIndex) {
+                if (m_list->row(item) < 0)
+                    return;
+                emit tabToggleRequested(tabIndex, item->text());
+            });
 
     m_list->setItemWidget(item, card);
     item->setSizeHint(card->size());

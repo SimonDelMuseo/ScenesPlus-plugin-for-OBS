@@ -206,13 +206,16 @@ SceneCard::SceneCard(obs_source *scene, const QString &sceneName,
         startCollapsed = obs_data_get_bool(settings, "preview_collapsed");
         obs_data_release(settings);
     }
+
     preview = new ScenePreview(source, startCollapsed, this);
     preview->installEventFilter(this);
     layout->addWidget(preview);
-
     buttonBar = new ButtonBarPreview(this);
     buttonBar->setScene(source);
     layout->addWidget(buttonBar);
+
+    connect(buttonBar, &ButtonBarPreview::tabToggleRequested, this,
+            &SceneCard::tabToggleRequested);
     applyCollapseIcon();
     updateCardSize();
 

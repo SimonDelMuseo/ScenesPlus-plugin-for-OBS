@@ -61,6 +61,7 @@ signals:
     void dropRequested(const QPoint &globalPos);
     void renameTextEntered(const QString &text);
     void renameCanceled();
+    void tabToggleRequested(int tabIndex);
 
 private:
     void maybeStartDrag(const QPoint &globalPos);

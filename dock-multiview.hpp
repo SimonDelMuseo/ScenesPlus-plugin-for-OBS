@@ -43,6 +43,7 @@ signals:
     void duplicateCreated(const QString &original, const QString &newName);
     void sceneRenamed(const QString &from, const QString &to);
     void removeRequested();
+    void tabToggleRequested(int tabIndex, const QString &sceneName);
 
 private:
     void onSceneSelected(QListWidgetItem *cur, QListWidgetItem *prev);

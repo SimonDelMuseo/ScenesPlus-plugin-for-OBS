@@ -245,8 +245,8 @@ DockNav::DockNav(QWidget *parent)
     root->addStretch(1);
 
     m_listBtn = makeModeButton(tr("Lista"), ViewMode::List);
-    m_multiBtn = makeModeButton(tr("Multivista"), ViewMode::Multiview);
-    m_columnsBtn = makeModeButton(tr("Columnas"), ViewMode::Columns);
+    m_multiBtn = makeModeButton(tr("Grid (multiview)"), ViewMode::Multiview);
+    m_columnsBtn = makeModeButton(tr("Column (multiview)"), ViewMode::Columns);
     root->addWidget(m_listBtn, 0, Qt::AlignHCenter);
     root->addWidget(m_columnsBtn, 0, Qt::AlignHCenter);
     root->addWidget(m_multiBtn, 0, Qt::AlignHCenter);

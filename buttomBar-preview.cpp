@@ -226,6 +226,13 @@ ButtonBarPreview::ButtonBarPreview(QWidget *parent)
         m_fillTop[i] = new QPushButton(this);
         m_fillTop[i]->setFixedSize(kFillSize, kFillSize);
         m_fillTop[i]->setFocusPolicy(Qt::NoFocus);
+        m_fillTop[i]->setCursor(Qt::PointingHandCursor);
+        const int tabIndex = i;
+        connect(m_fillTop[i], &QPushButton::clicked, this,
+                [this, tabIndex] {
+                    if (tabIndex > 0)
+                        emit tabToggleRequested(tabIndex);
+                });
         topRow->addWidget(m_fillTop[i]);
     }
     root->addLayout(topRow);
@@ -247,6 +254,10 @@ ButtonBarPreview::ButtonBarPreview(QWidget *parent)
         m_fillBottom[i] = new QPushButton(this);
         m_fillBottom[i]->setFixedSize(kFillSize, kFillSize);
         m_fillBottom[i]->setFocusPolicy(Qt::NoFocus);
+        m_fillBottom[i]->setCursor(Qt::PointingHandCursor);
+        const int tabIndex = kFillCountTop + i;
+        connect(m_fillBottom[i], &QPushButton::clicked, this,
+                [this, tabIndex] { emit tabToggleRequested(tabIndex); });
         bottomRow->addWidget(m_fillBottom[i]);
     }
     root->addLayout(bottomRow);
